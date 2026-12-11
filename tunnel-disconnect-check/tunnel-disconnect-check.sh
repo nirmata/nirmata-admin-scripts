@@ -3,12 +3,12 @@
 # Checks tunnel server pods for controller disconnection events.
 # Designed for cron — silent on healthy, prints findings otherwise.
 #
-# Usage:  ./tunnel-disconnect-check.sh [--since 15m] [--namespace default] [--context <ctx>]
-# Cron:   */15 * * * * /path/to/tunnel-disconnect-check.sh --since 15m >> /var/log/tunnel-check.log 2>&1
+# Usage:  ./tunnel-disconnect-check.sh [--since 1h] [--namespace default] [--context <ctx>]
+# Cron:   0 * * * * /path/to/tunnel-disconnect-check.sh --since 1h >> /var/log/tunnel-check.log 2>&1
 set -euo pipefail
 
 # ── defaults ───────────────────────────────────────────────────────────────────
-SINCE="15m"
+SINCE="1h"
 NAMESPACE="default"
 CONTEXT="arn:aws:eks:us-west-1:844333597536:cluster/migration-test-821015"
 POD_PREFIX="tunnel"

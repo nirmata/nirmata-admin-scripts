@@ -28,7 +28,7 @@ Three types of events in the tunnel server logs indicate a controller dropped it
 
 | Flag | Default | Description |
 |---|---|---|
-| `--since` | `15m` | Look back this far in tunnel pod logs. Should match your cron interval |
+| `--since` | `1h` | Look back this far in tunnel pod logs. Should match your cron interval |
 | `--namespace` | `default` | Kubernetes namespace where the tunnel pods run |
 | `--context` | `arn:aws:eks:us-west-1:844333597536:cluster/migration-test-821015` | kubectl context for the NCH cluster |
 
@@ -62,7 +62,7 @@ The `[gap]` count × 30s gives an approximate duration the controller was absent
 ### Append to a log file
 
 ```cron
-*/15 * * * * /path/to/tunnel-disconnect-check.sh --since 15m >> /var/log/tunnel-disconnect.log 2>&1
+0 * * * * /path/to/tunnel-disconnect-check.sh --since 1h >> /var/log/tunnel-disconnect.log 2>&1
 ```
 
 ### Email on disconnection (default cron behaviour)
@@ -70,19 +70,19 @@ The `[gap]` count × 30s gives an approximate duration the controller was absent
 Cron sends the output as email when stdout is non-empty. With a correctly configured MTA:
 
 ```cron
-*/15 * * * * /path/to/tunnel-disconnect-check.sh --since 15m
+0 * * * * /path/to/tunnel-disconnect-check.sh --since 1h
 ```
 
 ### Custom context or namespace
 
 ```cron
-*/15 * * * * /path/to/tunnel-disconnect-check.sh \
-  --since 15m \
+0 * * * * /path/to/tunnel-disconnect-check.sh \
+  --since 1h \
   --context arn:aws:eks:us-west-1:123456789:cluster/my-nch \
   --namespace nirmata-tunnel
 ```
 
-> **Note:** Match `--since` to your cron interval exactly. If the cron runs every 15 minutes, use `--since 15m`. A shorter window misses events; a longer window may double-report across runs.
+> **Note:** Match `--since` to your cron interval exactly. If the cron runs every hour, use `--since 1h`. A shorter window misses events; a longer window may double-report across runs.
 
 ## What it does NOT check
 
